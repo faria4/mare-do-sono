@@ -45,6 +45,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{padding:0;margin-bottom:8px;c
 .opts input:checked+span{background:var(--ink);color:#2a141d;font-weight:600}
 #go{width:100%;min-height:64px;border:0;border-radius:32px;background:var(--moon);color:#260f15;font-weight:600;font-size:20px;cursor:pointer}
 #go:disabled{background:var(--deep);color:var(--dim)}
+.alt{width:100%;min-height:52px;margin-top:10px;border:1px solid #7d4a50;border-radius:26px;background:none;cursor:pointer}
 .how{margin:18px 0 0;padding-left:22px}.how li{margin-bottom:6px}
 </style>
 <section class="play"><div class="wrap">
@@ -61,6 +62,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{padding:0;margin-bottom:8px;c
 <label><input type="radio" name="wmin" id="w-30" value="37"><span>30 min</span></label></div>
 <p style="margin:10px 0 0;color:var(--dim);font-size:15px">Mais 2 minutos para entrar no ritmo e 5 para o som sumir.</p></fieldset>
 <button id="go" disabled>Preparando o som</button>
+<button id="vol" class="alt">Teste de volume</button>
 <ol class="how" id="how"></ol>
 </div></section>
 <style>.awake{background:var(--deep);padding:36px 0}.awake p:last-child{margin:0}</style>
@@ -99,6 +101,7 @@ textarea::placeholder{color:#a98880}
 <dt>Música lenta</dt><dd><span class="lv">Evidência moderada, a maior entre os sons.</span> Em 10 testes com 708 pessoas, melhorou a qualidade do sono relatada. As pessoas também disseram dormir mais rápido, mas os exames não confirmaram isso.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9400393">Revisão Cochrane, 2022</a></dd>
 <dt>Respiração guiada</dt><dd><span class="lv">Promissora, com estudos pequenos.</span> Reduziu o tempo para dormir em 14 pessoas com insônia. Em 64 jovens saudáveis, 15 minutos por noite durante 30 dias melhoraram a qualidade do sono relatada. Em 20 pessoas saudáveis, uma única noite não trouxe diferença clara. Um aplicativo parecido, testado em 30 gestantes, também não mostrou ganho claro no tempo para dormir.<br><a href="https://hub.tmu.edu.tw/en/publications/efficacy-of-paced-breathing-for-insomnia-enhances-vagal-activity-/">14 pessoas</a> &nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6406675/">64 jovens</a> &nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7198497">20 pessoas</a> &nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13891448">30 gestantes</a></dd>
 <dt>Lista de pendências</dt><dd><span class="lv">Um estudo de laboratório.</span> Entre 57 jovens saudáveis, quem listou pendências dormiu cerca de 9 minutos antes de quem listou o que já tinha feito.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411">Scullin e colegas, 2018</a></dd>
+<dt>Volume</dt><dd><span class="lv">Há uma faixa sugerida, não um valor ideal comprovado.</span> Uma revisão recomenda de 40 a 50 decibéis para não atrapalhar o sono. A maioria dos testes nem informou o volume. O teste deste aplicativo mira essa faixa por estimativa, sem medir decibéis.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11746032/">Revisão que recomenda a faixa</a> &nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12713922/">Volumes nos testes</a></dd>
 <dt>Este aplicativo</dt><dd>Usa técnicas estudadas, mas esta música e este aplicativo nunca foram testados. O volume que cai aos poucos é uma escolha de conforto. Não substitui avaliação médica. Se sentir tontura ao respirar devagar, volte ao normal.</dd></dl></div></section>
 </main>
 <style>
@@ -108,6 +111,18 @@ textarea::placeholder{color:#a98880}
 #stop{position:absolute;bottom:9%;min-height:54px;padding:0 34px;border-radius:27px;border:1px solid #6a3d38;background:#000;color:#b98a80;cursor:pointer}
 #night .f{transition:opacity 3s}#night.dark .f{opacity:0;pointer-events:none}
 </style>
+<style>
+#test{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:36px 20px;display:grid;place-items:center}
+#test>div{width:100%;max-width:460px}#test ol{padding-left:22px;margin:0 0 22px}#test li{margin-bottom:8px}
+#test .main{width:100%;min-height:60px;border:0;border-radius:30px;background:var(--moon);color:#260f15;font-weight:600;font-size:19px;cursor:pointer}
+</style>
+<div id="test" role="dialog" aria-modal="true" aria-labelledby="t-h" hidden><div id="t1"><h2 id="t-h">Teste de volume</h2>
+<ol><li>Deite e deixe o celular no lugar de sempre, com o quarto como fica à noite.</li><li>Está tocando um som constante e fraco. Se não ouvir, aumente até ouvir.</li><li>Abaixe pelos botões laterais, um toque por vez, com uma pausa entre eles.</li><li>Pare no primeiro toque em que o som sumir.</li></ol>
+<button class="main" id="gone">O som sumiu</button><button class="alt" id="t-x1">Cancelar</button></div>
+<div id="t2" hidden><h2>Esse é o seu volume</h2><p>Não mexa mais nos botões. O som para dormir toca cerca de 20 dB acima do som que sumiu: baixa, mas audível.</p>
+<p>Para repetir amanhã sem o teste, abaixe até o zero e conte quantos toques para cima levam a este volume.</p><p>Se ainda parecer alto ou baixo, mude um toque. O seu conforto vale mais que o número.</p>
+<button class="main" id="t-go">Começar agora</button><button class="alt" id="t-re">Repetir o teste</button><button class="alt" id="t-x2">Fechar</button></div></div>
+<audio id="tv" loop playsinline></audio>
 <div id="night" hidden><div id="tip" class="f" role="status"></div><div class="f"><div id="orb"></div></div><button id="stop" class="f">Parar</button></div>
 <audio id="au" playsinline></audio>
 <script>
@@ -157,12 +172,23 @@ function music(sr){
   for(let i=0;i<n;i++)o[i]*=.6/pk;
   return o;
 }
-// Gera um WAV completo, já com a queda de volume (o iPhone não deixa a página mexer no volume).
-function render(min,mode){
-  const sr=11025,S=min*60,n=S*sr,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),d=new Int16Array(buf,44);
+// Som do teste de volume: ruído constante na mesma faixa da música, 20 dB abaixo dela. Ciclo de 12 s que emenda sem corte.
+function probe(){
+  const sr=11025,n=12*sr,x=2*sr,r=new Float32Array(n+x),buf=new ArrayBuffer(44+n*2),d=new Int16Array(buf,44);
+  let seed=7,a=0,b=0,c=0,e=0;const L=1-Math.exp(-2*Math.PI*600/sr),H=1-Math.exp(-2*Math.PI*220/sr);
+  for(let i=-sr;i<n+x;i++){seed=(seed*16807)%2147483647;const w=seed/1073741823.5-1;a+=L*(w-a);b+=L*(a-b);c+=H*(b-c);const y=b-c;e+=H*(y-e);if(i>=0)r[i]=y-e}
+  for(let i=0;i<n;i++){const f=i<x?i/x:1;d[i]=Math.round((r[i]*Math.sqrt(f)+(i<x?r[n+i]*Math.sqrt(1-f):0))*2624)}
+  head(new DataView(buf),sr,n);return buf;
+}
+function head(v,sr,n){
   const s=(o,x)=>{for(let i=0;i<x.length;i++)v.setUint8(o+i,x.charCodeAt(i))};
   s(0,'RIFF');v.setUint32(4,36+n*2,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
   v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,n*2,true);
+}
+// Gera um WAV completo, já com a queda de volume (o iPhone não deixa a página mexer no volume).
+function render(min,mode){
+  const sr=11025,S=min*60,n=S*sr,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),d=new Int16Array(buf,44);
+  head(v,sr,n);
   const song=mode==='music'?music(sr):null,hold=S-(mode==='wave'?300:600);
   // Acordes suaves: um para puxar o ar (ré, fá, si bemol), outro mais grave para soltar (lá, dó, fá).
   const tab=new Float32Array(4096).map((_,i)=>Math.sin(2*Math.PI*i/4096)),fin=[293.66,349.23,466.16],fout=[220,261.63,349.23];
@@ -202,12 +228,12 @@ function prepare(){
   if(worker)worker.terminate();
   const local=()=>setTimeout(()=>{if(id===job)ready(render(min,mode),id)},50);
   try{
-    const w=URL.createObjectURL(new Blob([phase+';'+breath+';'+music+';'+render+';onmessage=e=>{const b=render(...e.data);postMessage(b,[b])}'],{type:'text/javascript'}));
+    const w=URL.createObjectURL(new Blob([phase+';'+breath+';'+music+';'+head+';'+render+';onmessage=e=>{const b=render(...e.data);postMessage(b,[b])}'],{type:'text/javascript'}));
     worker=new Worker(w);worker.onmessage=e=>ready(e.data,id);worker.onerror=local;worker.postMessage([min,mode]);
   }catch(e){local()}
 }
 const how={music:'Não acompanhe nem conte nada. Só escute e deixe a atenção ir embora.',wave:'Quando o som sobe, puxe o ar pelo nariz. Quando desce, solte devagar, pela boca quase fechada ou pelo nariz. Respire de leve, sem encher o pulmão ao máximo.'};
-const guide=()=>{$('how').innerHTML=['Toque em começar. O som entra aos poucos, em uns 6 segundos.','Ajuste o volume nos botões laterais do celular, com o som tocando. Deixe baixo, só o suficiente para ouvir.','Bloqueie o celular. O som continua e some sozinho no final.',how[val('mode')],...(val('mode')==='wave'?['Pode parecer estranho nas primeiras noites. Se perder o ritmo ou o sono vier, largue. Se der tontura ou falta de ar, volte a respirar normalmente.']:[])].map(x=>`<li>${x}</li>`).join('');const w=val('mode')==='wave';$('f-min').hidden=w;$('f-wmin').hidden=!w;$('t-music').hidden=w;$('t-wave').hidden=!w};
+const guide=()=>{$('how').innerHTML=['Toque em começar. O som entra aos poucos, em uns 6 segundos.','O volume é o do celular, nos botões laterais. Use o teste de volume para achar o ponto certo.','Bloqueie o celular. O som continua e some sozinho no final.',how[val('mode')],...(val('mode')==='wave'?['Pode parecer estranho nas primeiras noites. Se perder o ritmo ou o sono vier, largue. Se der tontura ou falta de ar, volte a respirar normalmente.']:[])].map(x=>`<li>${x}</li>`).join('');const w=val('mode')==='wave';$('f-min').hidden=w;$('f-wmin').hidden=!w;$('t-music').hidden=w;$('t-wave').hidden=!w};
 for(const n of['mode','min','wmin']){const s=get(n),el=s&&document.querySelector(`input[name=${n}][value="${CSS.escape(s)}"]`);if(el)el.checked=true;
   document.querySelectorAll(`input[name=${n}]`).forEach(e=>e.onchange=()=>{set(n,e.value);guide();prepare()})}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -232,5 +258,12 @@ const td=$('todo');td.value=get('todo')||'';
 td.oninput=()=>{$('saved').textContent=set('todo',td.value)?'Salvo neste aparelho':'Não foi possível salvar aqui'};
 let old=null;$('clear').onclick=()=>{if(old!==null){td.value=old;old=null;$('clear').textContent='Limpar'}else if(td.value){old=td.value;td.value='';$('clear').textContent='Desfazer'}set('todo',td.value)};
 td.addEventListener('input',()=>{old=null;$('clear').textContent='Limpar'});
+const tv=$('tv');let tu;
+const step=n=>{$('t1').hidden=n!==1;$('t2').hidden=n!==2};
+function testOn(){if(!tu){tu=URL.createObjectURL(new Blob([probe()],{type:'audio/wav'}));tv.src=tu}
+  $('test').hidden=false;$('home').hidden=true;step(1);tv.play().catch(()=>testOff())}
+function testOff(){tv.pause();$('test').hidden=true;$('home').hidden=false;$('vol').focus()}
+$('vol').onclick=$('t-re').onclick=testOn;$('t-x1').onclick=$('t-x2').onclick=testOff;
+$('gone').onclick=()=>{tv.pause();step(2)};$('t-go').onclick=()=>{testOff();if(!go.disabled)go.click()};
 guide();prepare();
 }</script></body></html>
