@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Maré do sono</title>
+<meta name="claude:search" content="Aplicativo de celular para pegar no sono. A pessoa escolhe entre música lenta original e respiração guiada por som de mar, e o volume vai sumindo até o silêncio, com a tela apagada. Tem um bloco para anotar pendências antes de deitar e um resumo dos estudos usados. Visual noturno em tons de vinho com uma lua sobre o mar.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b0e14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maré">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b0e14;--sea:#2a141d;--deep:#381b26;--ink:#ecd3c8;--dim:#bb9a92;--moon:#dd9480}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:44px}h2{font-size:32px;margin-bottom:12px}p{margin:0 0 14px;max-width:62ch}
+.wrap{max-width:620px;margin:auto;padding:0 20px}
+button,textarea,label span{font:inherit;color:inherit}
+:focus-visible,input:focus-visible+span{outline:2px solid var(--moon);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style></head><body>
+<style>
+.hero{position:relative;overflow:hidden;height:min(46vh,380px);min-height:290px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:absolute;left:0;right:0;top:26px;text-align:center}
+</style>
+<main id="home">
+<header class="hero"><svg viewBox="0 0 700 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="350" cy="222" r="118" fill="#2b151c"/><circle cx="350" cy="222" r="92" fill="#4a232b"/><circle cx="350" cy="222" r="66" fill="#dd9480"/>
+<path d="M330 164a66 66 0 1 0 62 108a72 72 0 0 1-62-108z" fill="#c67a69"/>
+<path d="M-400 246Q-300 234-200 246T0 246T200 246T400 246T600 246T800 246T1100 246V380H-400z" fill="#4a2230"/>
+<path d="M300 262h100M316 274h70M290 288h110M326 302h52" stroke="#dd9480" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<path d="M-400 304Q-280 286-160 304T80 304T320 304T560 304T800 304T1100 304V380H-400z" fill="#381b26"/>
+<path d="M-400 344Q-300 330-200 344T0 344T200 344T400 344T600 344T800 344T1100 344V380H-400z" fill="#2a141d"/></svg>
+<h1>Maré do sono</h1></header>
+<style>
+.play{background:var(--sea);padding:22px 0 34px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{padding:0;margin-bottom:8px;color:var(--dim)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.opts input{position:absolute;opacity:0}
+.opts span{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 8px;border-radius:12px;background:var(--deep);cursor:pointer}
+.opts input:checked+span{background:var(--ink);color:#2a141d;font-weight:600}
+#go{width:100%;min-height:64px;border:0;border-radius:32px;background:var(--moon);color:#260f15;font-weight:600;font-size:20px;cursor:pointer}
+#go:disabled{background:var(--deep);color:var(--dim)}
+.how{margin:18px 0 0;padding-left:22px}.how li{margin-bottom:6px}
+</style>
+<section class="play"><div class="wrap">
+<fieldset><legend>Técnica</legend><div class="opts">
+<label><input type="radio" name="mode" id="m-music" value="music" checked><span>Música lenta</span></label>
+<label><input type="radio" name="mode" id="m-wave" value="wave"><span>Respiração guiada</span></label></div></fieldset>
+<fieldset id="f-min"><legend>Duração até o silêncio</legend><div class="opts">
+<label><input type="radio" name="min" id="d-20" value="20"><span>20 min</span></label>
+<label><input type="radio" name="min" id="d-35" value="35" checked><span>35 min</span></label>
+<label><input type="radio" name="min" id="d-45" value="45"><span>45 min</span></label></div></fieldset>
+<fieldset id="f-wmin" hidden><legend>Tempo respirando a 6 por minuto</legend><div class="opts">
+<label><input type="radio" name="wmin" id="w-15" value="22"><span>15 min</span></label>
+<label><input type="radio" name="wmin" id="w-20" value="27" checked><span>20 min</span></label>
+<label><input type="radio" name="wmin" id="w-30" value="37"><span>30 min</span></label></div>
+<p style="margin:10px 0 0;color:var(--dim);font-size:15px">Mais 2 minutos para entrar no ritmo e 5 para o som sumir.</p></fieldset>
+<button id="go" disabled>Preparando o som</button>
+<ol class="how" id="how"></ol>
+</div></section>
+<style>.awake{background:var(--deep);padding:36px 0}.awake p:last-child{margin:0}</style>
+<section class="awake"><div class="wrap"><h2>A regra que vale mais que o som</h2>
+<p>Só deite com sono. Se o som acabar e você ainda estiver acordado, levante, vá para um lugar com pouca luz e faça algo calmo. Volte quando o sono vier, sem olhar as horas.</p><p>Isso ensina o cérebro a ligar cama com sono, e é uma das partes centrais do tratamento para insônia.</p></div></section>
+<style>
+.list{padding:40px 0}
+textarea{display:block;width:100%;min-height:170px;background:var(--sea);border:1px solid #5b3440;border-radius:14px;padding:14px;line-height:1.6;resize:vertical}
+textarea::placeholder{color:#a98880}
+.row{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:10px;color:var(--dim);font-size:15px}
+.row button{background:none;border:0;min-height:44px;text-decoration:underline;cursor:pointer}
+</style>
+<section class="list"><div class="wrap"><h2>Antes de deitar, esvazie a cabeça</h2>
+<p>Passe cinco minutos escrevendo o que precisa fazer amanhã e nos próximos dias. Quanto mais específico, melhor.</p>
+<label for="todo" hidden>Pendências</label>
+<textarea id="todo" aria-label="Pendências" placeholder="Uma pendência por linha"></textarea>
+<div class="row"><span id="saved">Fica salvo só neste aparelho</span><button id="clear">Limpar</button></div></div></section>
+<style>
+.proof{padding:40px 0 60px}.proof dl{margin:0}.proof dt{font-weight:600;font-size:19px;margin-top:22px}.proof dd{margin:4px 0 0}
+.proof a{color:var(--moon);display:inline-block;padding:8px 0}.lv{color:var(--dim)}
+</style>
+
+<style>
+.tech{background:var(--sea);padding:40px 0}.tech svg{display:block;width:100%;height:150px;margin:18px 0 4px}
+.tech dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:22px 20px;margin:24px 0 0}.tech dt{font:400 30px/1.1 Fraunces,Georgia,serif}.tech dd{margin:4px 0 0;color:var(--dim);font-size:15px}
+</style>
+<section class="tech" id="t-music"><div class="wrap"><h2>Como a música foi construída</h2>
+<p>Peça original em fá maior, sem percussão e sem voz. A onda abaixo é um trecho real de 64 segundos.</p>
+<svg viewBox="0 0 640 150" preserveAspectRatio="none" role="img" aria-label="Forma de onda de 64 segundos da música, com cristas arredondadas e vales que não chegam ao silêncio"><polygon points="1,26.6 3,20.3 5,21.7 7,22.6 9,27.0 11,30.5 13,34.1 15,34.0 17,34.8 19,33.2 21,29.4 23,29.4 25,30.9 27,34.7 29,33.4 31,30.7 33,31.5 35,32.8 37,36.3 39,36.4 41,37.2 43,36.9 45,32.9 47,38.1 49,30.2 51,32.9 53,26.1 55,32.8 57,30.7 59,35.2 61,33.1 63,35.8 65,33.1 67,39.5 69,36.4 71,35.8 73,32.0 75,35.8 77,33.5 79,38.0 81,26.3 83,28.6 85,31.1 87,32.1 89,26.4 91,29.9 93,40.2 95,36.8 97,41.0 99,40.2 101,45.9 103,47.1 105,42.8 107,43.8 109,46.1 111,44.1 113,41.4 115,39.9 117,39.5 119,38.7 121,38.9 123,41.8 125,44.2 127,47.2 129,45.0 131,44.9 133,45.7 135,45.7 137,45.4 139,45.5 141,45.2 143,44.7 145,41.0 147,38.1 149,38.8 151,39.0 153,40.2 155,41.1 157,41.6 159,42.7 161,43.5 163,43.0 165,43.8 167,44.1 169,44.4 171,44.1 173,43.2 175,41.9 177,41.3 179,39.9 181,35.7 183,26.5 185,26.0 187,23.3 189,31.4 191,30.3 193,29.1 195,30.8 197,26.4 199,31.4 201,28.8 203,35.3 205,32.4 207,27.8 209,30.7 211,27.3 213,32.2 215,33.9 217,37.0 219,37.1 221,30.3 223,31.9 225,30.6 227,34.4 229,37.3 231,34.6 233,35.0 235,31.2 237,35.3 239,33.2 241,22.3 243,20.2 245,16.9 247,23.9 249,17.2 251,24.6 253,21.7 255,25.1 257,28.1 259,32.2 261,22.1 263,12.1 265,11.9 267,9.2 269,9.2 271,12.9 273,14.8 275,18.5 277,23.4 279,24.3 281,25.6 283,23.6 285,24.8 287,26.7 289,26.0 291,26.5 293,16.7 295,17.9 297,14.4 299,20.2 301,27.0 303,16.0 305,22.3 307,17.3 309,31.2 311,25.8 313,29.3 315,23.6 317,32.1 319,31.5 321,18.9 323,14.4 325,19.5 327,23.0 329,27.2 331,28.1 333,23.9 335,32.7 337,38.6 339,40.2 341,44.4 343,41.2 345,43.0 347,36.6 349,37.9 351,39.1 353,40.5 355,42.7 357,44.5 359,45.3 361,46.6 363,44.3 365,49.0 367,41.5 369,45.0 371,39.8 373,41.9 375,41.9 377,44.6 379,45.3 381,48.0 383,45.5 385,48.5 387,45.5 389,47.6 391,43.0 393,49.2 395,40.0 397,43.7 399,38.2 401,40.0 403,40.8 405,41.3 407,41.3 409,45.9 411,40.8 413,50.7 415,40.5 417,49.9 419,46.0 421,44.7 423,29.1 425,28.1 427,29.8 429,32.6 431,38.0 433,35.9 435,40.0 437,35.3 439,36.9 441,39.1 443,39.1 445,39.8 447,41.0 449,39.8 451,30.9 453,17.5 455,18.1 457,21.3 459,20.9 461,23.5 463,28.9 465,31.5 467,34.4 469,34.2 471,36.2 473,39.6 475,39.3 477,41.0 479,42.8 481,33.9 483,25.3 485,24.5 487,26.5 489,31.2 491,32.7 493,34.7 495,37.4 497,34.7 499,35.0 501,34.9 503,34.5 505,39.9 507,41.1 509,40.5 511,38.4 513,35.7 515,35.3 517,37.8 519,40.0 521,38.1 523,35.3 525,35.0 527,32.6 529,33.6 531,33.5 533,34.1 535,34.1 537,28.3 539,26.9 541,27.3 543,28.2 545,34.8 547,34.9 549,33.8 551,33.2 553,34.5 555,34.6 557,34.5 559,36.5 561,37.7 563,33.3 565,34.5 567,34.6 569,40.6 571,33.9 573,30.5 575,29.6 577,22.3 579,30.8 581,27.6 583,30.3 585,31.4 587,32.0 589,31.8 591,33.2 593,34.6 595,33.3 597,34.6 599,36.7 601,34.7 603,33.2 605,32.7 607,32.6 609,31.3 611,30.3 613,30.3 615,29.9 617,33.0 619,36.2 621,36.8 623,36.5 625,38.1 627,36.8 629,37.6 631,40.7 633,39.2 635,36.5 637,38.2 639,36.1 639,105.5 637,108.5 635,109.2 633,111.5 631,114.2 629,116.4 627,116.9 625,116.3 623,114.6 621,114.6 619,114.4 617,118.4 615,122.5 613,123.8 611,124.0 609,121.5 607,115.5 605,111.0 603,109.2 601,110.8 599,115.2 597,119.7 595,119.4 593,122.0 591,118.8 589,118.6 587,121.3 585,120.1 583,125.3 581,126.1 579,125.2 577,129.7 575,125.4 573,122.2 571,109.3 569,104.4 567,103.3 565,108.8 563,109.8 561,110.9 559,110.8 557,112.7 555,111.7 553,112.9 551,113.0 549,113.4 547,115.6 545,114.5 543,114.1 541,113.0 539,117.8 537,119.6 535,117.9 533,118.5 531,118.2 529,115.0 527,117.7 525,115.6 523,115.7 521,115.3 519,112.8 517,111.2 515,111.5 513,116.6 511,114.7 509,113.9 507,113.6 505,111.6 503,112.0 501,114.0 499,114.7 497,113.7 495,124.6 493,122.2 491,119.4 489,122.5 487,117.2 485,116.3 483,119.7 481,116.9 479,110.7 477,112.2 475,114.7 473,114.5 471,111.8 469,111.0 467,113.9 465,117.5 463,124.1 461,129.1 459,128.9 457,130.5 455,127.1 453,126.2 451,116.0 449,108.1 447,111.5 445,115.7 443,116.3 441,118.2 439,117.7 437,113.6 435,109.1 433,109.7 431,116.7 429,120.9 427,123.4 425,124.5 423,124.1 421,111.4 419,105.5 417,104.6 415,107.3 413,106.5 411,109.2 409,102.5 407,100.7 405,109.7 403,108.1 401,115.1 399,114.8 397,115.3 395,115.1 393,110.9 391,110.7 389,104.6 387,103.4 385,104.4 383,103.7 381,108.8 379,109.0 377,112.8 375,112.9 373,113.7 371,113.6 369,112.5 367,111.3 365,111.3 363,109.8 361,106.1 359,104.7 357,103.4 355,102.0 353,111.3 351,110.6 349,115.1 347,114.8 345,115.6 343,116.7 341,116.9 339,117.0 337,116.4 335,111.9 333,118.3 331,124.4 329,129.8 327,135.4 325,138.4 323,139.2 321,135.0 319,113.3 317,115.8 315,118.2 313,118.0 311,120.5 309,122.2 307,133.6 305,128.1 303,126.2 301,123.8 299,132.6 297,129.2 295,139.9 293,138.2 291,126.4 289,127.2 287,125.6 285,121.9 283,118.4 281,122.3 279,127.6 277,133.6 275,138.7 273,139.6 271,139.8 269,133.6 267,133.2 265,133.4 263,136.4 261,131.7 259,132.5 257,122.0 255,130.2 253,122.8 251,127.8 249,137.4 247,129.8 245,140.6 243,136.2 241,123.6 239,119.0 237,118.0 235,121.0 233,123.7 231,122.8 229,120.6 227,119.9 225,116.3 223,117.4 221,120.2 219,117.1 217,122.9 215,118.8 213,121.2 211,122.3 209,123.5 207,127.6 205,125.2 203,124.2 201,118.7 199,118.0 197,118.2 195,121.0 193,121.6 191,126.3 189,127.8 187,135.0 185,131.0 183,134.3 181,119.5 179,116.9 177,112.8 175,115.4 173,114.0 171,113.6 169,114.1 167,106.3 165,107.5 163,110.3 161,111.3 159,114.9 157,117.8 155,118.5 153,119.0 151,116.4 149,110.5 147,109.1 145,108.9 143,112.1 141,114.5 139,114.2 137,114.0 135,110.2 133,104.3 131,103.8 129,106.1 127,109.2 125,114.8 123,119.0 121,119.7 119,120.4 117,116.4 115,113.5 113,109.8 111,111.8 109,116.9 107,117.3 105,120.1 103,116.3 101,112.4 99,106.5 97,108.4 95,107.0 93,112.8 91,114.1 89,126.1 87,122.2 85,127.2 83,119.2 81,115.5 79,109.7 77,113.0 75,108.3 73,112.3 71,109.5 69,114.9 67,108.8 65,116.2 63,111.5 61,117.5 59,114.0 57,119.5 55,112.4 53,118.8 51,116.5 49,115.3 47,115.7 45,116.3 43,114.4 41,118.4 39,109.9 37,119.1 35,114.1 33,117.9 31,117.1 29,115.0 27,117.3 25,113.6 23,116.4 21,120.3 19,119.2 17,122.4 15,118.3 13,116.9 11,113.6 9,118.5 7,119.9 5,122.0 3,128.7 1,121.3" fill="#dd9480"/></svg>
+<dl><div><dt>60 bpm</dt><dd>batida estável, uma por segundo. Parte dos testes usou de 52 a 85</dd></div><div><dt>8 s</dt><dd>por acorde, com 3,2 s para surgir e 3,2 s para sumir</dd></div><div><dt>0,25 s</dt><dd>para cada nota da melodia chegar à crista, sem batida seca</dd></div><div><dt>4 dB</dt><dd>entre os trechos mais fortes e os mais fracos em quase toda a música</dd></div><div><dt>2,7 dB</dt><dd>é a maior subida em um décimo de segundo</dd></div><div><dt>70 a 700 Hz</dt><dd>concentram 98% da energia, sem agudos</dd></div><div><dt>8 min 32 s</dt><dd>de ciclo, que se repete e emenda sem pausa</dd></div><div><dt>10 min finais</dt><dd>para o volume descer até o silêncio. Antes disso, ele fica estável</dd></div></dl></div></section>
+<section class="tech" id="t-wave" hidden><div class="wrap"><h2>Como a respiração foi construída</h2>
+<p>O mar sobe com um acorde ao puxar o ar e desce com outro, mais grave, ao soltar. Abaixo, 30 segundos reais: três respirações.</p>
+<svg viewBox="0 0 640 150" preserveAspectRatio="none" role="img" aria-label="Forma de onda de 30 segundos com três cristas largas, uma por respiração"><polygon points="0,70.3 2,70.6 4,71.2 6,70.3 9,68.3 11,68.0 13,68.6 15,68.0 17,67.5 19,65.2 21,66.2 24,65.9 26,60.1 28,62.0 30,60.0 32,55.5 34,52.6 36,53.4 39,56.3 41,48.8 43,47.7 45,42.8 47,49.2 49,46.8 51,43.4 54,31.0 56,27.8 58,32.2 60,33.0 62,29.8 64,30.7 66,30.0 68,33.0 71,26.9 73,21.3 75,7.7 77,27.2 79,27.7 81,28.1 83,25.0 86,26.9 88,11.5 90,20.2 92,19.1 94,16.4 96,8.1 98,11.8 101,17.4 103,24.8 105,18.5 107,15.3 109,24.3 111,26.1 113,13.7 116,25.6 118,23.1 120,16.4 122,20.2 124,27.4 126,20.8 128,27.4 131,19.4 133,29.7 135,21.6 137,28.6 139,35.2 141,25.9 143,30.4 146,34.6 148,37.3 150,35.1 152,39.6 154,40.6 156,47.0 158,37.7 161,45.7 163,46.9 165,50.1 167,48.7 169,51.0 171,50.3 173,53.5 176,55.5 178,58.8 180,58.3 182,59.7 184,61.3 186,60.6 188,62.0 191,64.8 193,65.0 195,66.4 197,68.1 199,65.0 201,68.9 203,70.3 205,70.0 208,70.9 210,69.2 212,70.7 214,70.7 216,67.9 218,70.3 220,70.2 223,69.6 225,69.4 227,68.1 229,67.6 231,67.5 233,66.3 235,64.2 238,62.6 240,62.7 242,60.5 244,58.7 246,55.1 248,59.1 250,54.2 253,52.9 255,49.8 257,49.8 259,46.2 261,48.6 263,41.9 265,38.5 268,35.6 270,40.1 272,39.5 274,37.8 276,31.9 278,33.8 280,30.0 283,28.1 285,26.7 287,17.4 289,34.3 291,25.7 293,24.8 295,18.5 298,19.0 300,26.8 302,14.6 304,15.6 306,17.1 308,15.8 310,15.4 313,12.2 315,11.0 317,13.7 319,14.6 321,22.6 323,24.8 325,20.7 327,19.2 330,28.8 332,22.6 334,23.9 336,17.7 338,15.0 340,29.1 342,29.7 345,16.2 347,30.2 349,31.7 351,29.1 353,21.8 355,31.6 357,34.2 360,29.8 362,34.9 364,31.7 366,39.7 368,27.9 370,42.0 372,37.7 375,46.9 377,52.8 379,48.3 381,52.2 383,53.5 385,49.1 387,50.2 390,55.9 392,56.9 394,57.6 396,59.0 398,61.8 400,64.1 402,64.3 405,64.2 407,65.5 409,65.5 411,69.5 413,68.9 415,66.6 417,68.8 420,70.2 422,70.1 424,70.5 426,70.5 428,70.0 430,69.3 432,70.4 435,69.5 437,68.5 439,69.5 441,67.1 443,66.0 445,67.8 447,66.5 449,64.7 452,64.5 454,63.6 456,61.0 458,54.8 460,54.4 462,56.1 464,56.9 467,50.5 469,54.4 471,43.1 473,47.6 475,47.3 477,41.0 479,48.0 482,39.4 484,40.7 486,40.6 488,31.4 490,28.3 492,32.3 494,26.4 497,25.6 499,32.1 501,25.8 503,15.3 505,19.2 507,21.2 509,12.7 512,14.4 514,22.3 516,13.8 518,20.9 520,14.2 522,27.5 524,18.8 527,26.0 529,16.1 531,15.5 533,15.2 535,17.0 537,22.4 539,20.9 542,28.8 544,28.4 546,21.4 548,15.6 550,16.1 552,35.2 554,19.7 557,27.6 559,28.2 561,24.5 563,24.7 565,31.7 567,36.3 569,32.6 572,34.1 574,30.4 576,37.6 578,38.2 580,38.0 582,31.3 584,28.2 586,37.4 589,40.2 591,47.0 593,52.2 595,44.8 597,50.2 599,51.8 601,49.9 604,51.9 606,52.4 608,59.2 610,60.6 612,57.3 614,60.9 616,63.2 619,66.1 621,66.2 623,67.1 625,67.7 627,70.2 629,69.2 631,70.9 634,69.6 636,69.2 638,69.4 640,70.3 640,79.8 638,80.4 636,79.9 634,80.5 631,79.8 629,81.2 627,81.0 625,81.9 623,83.6 621,83.0 619,82.8 616,90.0 614,85.9 612,85.4 610,94.9 608,90.8 606,93.8 604,101.0 601,100.9 599,101.0 597,100.3 595,104.2 593,99.5 591,107.5 589,103.9 586,105.1 584,110.0 582,110.6 580,111.8 578,108.9 576,116.3 574,119.3 572,121.8 569,120.6 567,136.1 565,116.8 563,120.5 561,137.5 559,126.2 557,128.2 554,120.6 552,110.9 550,117.4 548,139.4 546,128.3 544,128.6 542,128.9 539,121.1 537,141.5 535,124.5 533,128.8 531,129.4 529,146.7 527,123.4 524,134.8 522,128.1 520,131.7 518,138.1 516,136.1 514,147.0 512,132.7 509,125.0 507,129.2 505,130.2 503,125.5 501,136.4 499,112.1 497,121.2 494,123.8 492,122.0 490,117.6 488,115.8 486,123.5 484,116.0 482,108.4 479,110.3 477,105.5 475,104.1 473,101.5 471,104.0 469,102.5 467,98.7 464,95.4 462,92.3 460,91.8 458,89.8 456,88.0 454,86.2 452,88.1 449,84.4 447,83.5 445,83.1 443,83.1 441,81.6 439,81.5 437,80.5 435,80.7 432,80.9 430,80.1 428,80.4 426,80.1 424,79.6 422,81.5 420,80.4 417,80.5 415,80.8 413,80.6 411,81.9 409,83.1 407,83.8 405,87.3 402,86.2 400,84.8 398,90.6 396,89.6 394,89.4 392,93.7 390,94.5 387,97.7 385,97.2 383,101.7 381,102.1 379,104.4 377,104.3 375,105.0 372,110.6 370,102.5 368,124.2 366,112.4 364,113.1 362,114.5 360,113.4 357,119.0 355,111.4 353,119.3 351,125.6 349,116.1 347,122.3 345,121.5 342,123.8 340,118.7 338,122.8 336,118.9 334,129.7 332,126.8 330,119.7 327,121.8 325,138.3 323,126.4 321,128.7 319,135.1 317,135.8 315,133.1 313,136.2 310,129.3 308,139.1 306,138.9 304,141.3 302,132.9 300,129.5 298,138.7 295,133.0 293,126.3 291,141.9 289,128.2 287,124.2 285,123.7 283,118.6 280,128.9 278,127.6 276,121.0 274,117.0 272,112.3 270,110.8 268,119.4 265,107.9 263,111.8 261,105.2 259,104.3 257,104.7 255,103.9 253,96.7 250,97.6 248,95.7 246,92.9 244,90.8 242,88.6 240,88.1 238,86.0 235,84.0 233,84.0 231,83.8 229,82.5 227,85.6 225,80.8 223,80.3 220,81.3 218,80.4 216,80.5 214,80.3 212,79.9 210,80.0 208,80.6 205,79.9 203,80.6 201,81.7 199,81.1 197,84.1 195,82.7 193,84.0 191,84.4 188,84.8 186,90.9 184,91.8 182,89.3 180,89.3 178,95.3 176,94.1 173,101.0 171,97.6 169,99.6 167,101.9 165,101.7 163,109.5 161,101.8 158,111.4 156,107.6 154,104.9 152,108.3 150,112.4 148,122.2 146,118.6 143,124.0 141,112.0 139,120.6 137,117.5 135,126.8 133,129.2 131,118.0 128,133.2 126,129.7 124,114.7 122,118.8 120,130.3 118,131.7 116,122.6 113,132.1 111,133.1 109,126.3 107,128.3 105,132.1 103,132.7 101,126.4 98,130.6 96,122.2 94,130.2 92,136.7 90,139.1 88,130.6 86,131.2 83,137.7 81,126.3 79,142.0 77,128.9 75,133.2 73,121.8 71,123.6 68,119.6 66,122.1 64,120.6 62,118.7 60,121.3 58,118.3 56,111.9 54,106.4 51,105.9 49,101.0 47,100.1 45,101.0 43,106.7 41,98.3 39,97.2 36,96.1 34,90.4 32,92.8 30,93.8 28,90.1 26,87.8 24,86.5 21,83.5 19,82.0 17,82.9 15,82.7 13,81.5 11,82.4 9,80.7 6,79.7 4,81.3 2,79.9 0,79.7" fill="#dd9480"/></svg>
+<dl><div><dt>6 por minuto</dt><dd>ritmo fixo depois da entrada. É o usado nos testes com insônia e com jovens</dd></div><div><dt>4,5 s</dt><dd>para puxar o ar</dd></div><div><dt>5,5 s</dt><dd>para soltar o ar. É a proporção do teste de 30 dias</dd></div><div><dt>2 min</dt><dd>de entrada, de 10 para 6 respirações por minuto. É escolha nossa, por conforto</dd></div><div><dt>20 dB</dt><dd>entre a crista e o vale, para guiar de olhos fechados</dd></div><div><dt>2 acordes</dt><dd>para distinguir puxar e soltar sem olhar a tela. Também é escolha nossa</dd></div></dl></div></section>
+<section class="proof"><div class="wrap"><h2>O que os estudos mostram</h2><dl>
+<dt>Música lenta</dt><dd><span class="lv">Evidência moderada, a maior entre os sons.</span> Em 10 testes com 708 pessoas, melhorou a qualidade do sono relatada. As pessoas também disseram dormir mais rápido, mas os exames não confirmaram isso.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9400393">Revisão Cochrane, 2022</a></dd>
+<dt>Respiração guiada</dt><dd><span class="lv">Promissora, com estudos pequenos.</span> Reduziu o tempo para dormir em 14 pessoas com insônia. Em 64 jovens saudáveis, 15 minutos por noite durante 30 dias melhoraram a qualidade do sono relatada. Em 20 pessoas saudáveis, uma única noite não trouxe diferença clara. Um aplicativo parecido, testado em 30 gestantes, também não mostrou ganho claro no tempo para dormir.<br><a href="https://hub.tmu.edu.tw/en/publications/efficacy-of-paced-breathing-for-insomnia-enhances-vagal-activity-/">14 pessoas</a> &nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6406675/">64 jovens</a> &nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7198497">20 pessoas</a> &nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13891448">30 gestantes</a></dd>
+<dt>Lista de pendências</dt><dd><span class="lv">Um estudo de laboratório.</span> Entre 57 jovens saudáveis, quem listou pendências dormiu cerca de 9 minutos antes de quem listou o que já tinha feito.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411">Scullin e colegas, 2018</a></dd>
+<dt>Este aplicativo</dt><dd>Usa técnicas estudadas, mas esta música e este aplicativo nunca foram testados. O volume que cai aos poucos é uma escolha de conforto. Não substitui avaliação médica. Se sentir tontura ao respirar devagar, volte ao normal.</dd></dl></div></section>
+</main>
+<style>
+#night{position:fixed;inset:0;background:#000;display:grid;place-items:center;cursor:pointer}
+#orb{width:190px;height:190px;border-radius:50%;background:#7d4238;transform:scale(.5)}
+#tip{position:absolute;top:12%;left:20px;right:20px;text-align:center;color:#a77a70;font-size:19px}
+#stop{position:absolute;bottom:9%;min-height:54px;padding:0 34px;border-radius:27px;border:1px solid #6a3d38;background:#000;color:#b98a80;cursor:pointer}
+#night .f{transition:opacity 3s}#night.dark .f{opacity:0;pointer-events:none}
+</style>
+<div id="night" hidden><div id="tip" class="f" role="status"></div><div class="f"><div id="orb"></div></div><button id="stop" class="f">Parar</button></div>
+<audio id="au" playsinline></audio>
+<script>
+// Ritmo: 10 respirações/min caindo para 6/min em 2 minutos; depois 6/min fixo, 4,5 s puxando e 5,5 s soltando.
+function phase(t){const T=120,a=10/60,b=6/60;return(t<T?a*t+(b-a)*t*t/(2*T):(a+b)/2*T+b*(t-T))%1}
+function breath(t){const p=phase(t);return p<.45?.5-.5*Math.cos(Math.PI*p/.45):.5+.5*Math.cos(Math.PI*(p-.45)/.55)}
+// Música original: 60 bpm, compasso 4/4, fá maior, um acorde a cada 8 s, ciclo de 8 min 32 s que emenda sem corte.
+function music(sr){
+  const bars=[[41,53,57,60,67],[38,53,57,60,65],[46,53,57,62,65],[45,53,60,65],[43,53,58,62,65],[48,55,58,65],[45,55,60,65],[41,53,57,60,65],
+              [46,53,57,62,65],[45,53,60,65],[43,53,58,62,65],[38,53,57,60,65],[46,53,58,62],[45,53,57,60],[48,55,58,65],[41,53,57,60,65]];
+  const C=8,K=64,n=C*K*sr,o=new Float32Array(n),hz=m=>440*Math.pow(2,(m-69)/12);
+  let seed=20;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  // Cada parcial é um seno; subida e descida em curva de cosseno, sem ataque brusco.
+  function tone(t,f,g,up,hold,down,tau){
+    const L=Math.round((up+hold+down)*sr),w=2*Math.PI*f/sr,c=2*Math.cos(w),s0=Math.round(t*sr);const p=w*s0;let y1=Math.sin(p-w),y2=Math.sin(p-2*w),e=0,ne=0,de=0;
+    const env=x=>(x<up?.5-.5*Math.cos(Math.PI*x/up):x<up+hold?1:x<up+hold+down?.5+.5*Math.cos(Math.PI*(x-up-hold)/down):0)*(tau?Math.exp(-Math.max(0,x-up)/tau):1);
+    for(let i=0;i<L;i++){
+      if(i%32===0){e=env(i/sr);ne=env((i+32)/sr);de=(ne-e)/32}
+      const y=c*y1-y2;y2=y1;y1=y;o[(s0+i)%n]+=y*g*e;e+=de;
+    }
+  }
+  for(let k=0;k<K;k++)bars[k%16].forEach((m,j)=>{
+    const f=hz(m),g=j?.075:.06;
+    for(const[d,a]of[[0,.85],[.4,.15]]){tone(k*C,f+d*f/440,g*a,3.2,4.8,3.2);tone(k*C,2*(f+d*f/440),g*a*.3,3.2,4.8,3.2)}
+    tone(k*C,3*f,g*.1,3.2,4.8,3.2);
+  });
+  // Melodia: só cinco notas (fá, sol, lá, dó, ré), por graus vizinhos, sempre na batida, terminando no fá.
+  const sc=[65,67,69,72,74,77],pat=[[0,4],[0,3],[2],[0,2,5],[1,4],[0],[2,5],[0]];
+  for(let s=0;s<K/8;s++){let q=3+Math.floor(rnd()*2);
+    for(let k=0;k<8;k++){
+      if(k===7){tone((s*8+k)*C+1,hz(65),.10,.25,.1,6,2.6);continue}
+      for(const b of pat[Math.floor(rnd()*pat.length)]){
+        const r=rnd();q=Math.max(0,Math.min(5,q+(r<.5?-1:r<.75?1:r<.87?0:-2)));if(k>5)q=Math.min(q,2);
+        const t=(s*8+k)*C+b,f=hz(sc[q]),g=.105+.02*rnd();
+        tone(t,f,g,.25,.1,6,2.4);tone(t,2*f,g*.2,.25,.1,4,1.3);tone(t,3*f,g*.05,.25,.1,2,.7);
+      }}}
+  // Reverberação suave (4 pentes + 2 passa-tudo); os últimos 12 s entram antes para o ciclo emendar.
+  const pre=12*sr,cb=[.0497,.0551,.0613,.0677].map(x=>({b:new Float32Array(Math.round(x*sr)),i:0,l:0})),ap=[.0171,.0053].map(x=>({b:new Float32Array(Math.round(x*sr)),i:0}));
+  const r=new Float32Array(n);
+  for(let i=-pre;i<n;i++){
+    const x=o[(i+n)%n];let y=0;
+    for(const q of cb){const z=q.b[q.i];q.l+=.45*(z-q.l);q.b[q.i]=x+q.l*.84;if(++q.i===q.b.length)q.i=0;y+=z}
+    y*=.25;for(const q of ap){const z=q.b[q.i],v=y+.5*z;q.b[q.i]=v;if(++q.i===q.b.length)q.i=0;y=z-.5*v}
+    if(i>=0)r[i]=y;
+  }
+  let pk=0;for(let i=0;i<n;i++){o[i]=o[i]*.75+r[i]*.45;pk=Math.max(pk,Math.abs(o[i]))}
+  for(let i=0;i<n;i++)o[i]*=.6/pk;
+  return o;
+}
+// Gera um WAV completo, já com a queda de volume (o iPhone não deixa a página mexer no volume).
+function render(min,mode){
+  const sr=11025,S=min*60,n=S*sr,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),d=new Int16Array(buf,44);
+  const s=(o,x)=>{for(let i=0;i<x.length;i++)v.setUint8(o+i,x.charCodeAt(i))};
+  s(0,'RIFF');v.setUint32(4,36+n*2,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,n*2,true);
+  const song=mode==='music'?music(sr):null,hold=S-(mode==='wave'?300:600);
+  // Acordes suaves: um para puxar o ar (ré, fá, si bemol), outro mais grave para soltar (lá, dó, fá).
+  const tab=new Float32Array(4096).map((_,i)=>Math.sin(2*Math.PI*i/4096)),fin=[293.66,349.23,466.16],fout=[220,261.63,349.23];
+  const inc=[...fin,...fout].map(f=>f*4096/sr),ph=[0,0,0,0,0,0],sm=x=>x<=0?0:x>=1?1:.5-.5*Math.cos(Math.PI*x);
+  let b0=0,b1=0,b2=0,l1=0,l2=0,g=0,k=.3,gi=0,go=0,ti=0,to=0,en=0,breathNow=0,hp=0;
+  for(let i=0;i<n;i++){
+    if(i%32===0){
+      const t=i/sr,e=breath(t),q=phase(t);breathNow=e;
+      ti=sm(q/.45)*(1-sm((q-.45)/.15));to=sm((q-.45)/.2)*(1-sm((q-.65)/.35));
+      const db=t<hold?0:-42*(t-hold)/(S-hold);
+      g=Math.pow(10,db/20)*(1)*Math.min(1,t/6)*Math.min(1,(S-t)/10);
+      k=1-Math.exp(-2*Math.PI*(350+1900*e)/sr);
+    }
+    let x;
+    if(song)x=song[i%song.length]*g;
+    else{
+      const w=Math.random()*2-1;
+      b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;
+      l1+=k*(b0+b1+b2+w*.1848-l1);l2+=k*(l1-l2);
+      gi+=.004*(ti-gi);go+=.004*(to-go);en+=.004*(breathNow-en);
+      let c=0;for(let j=0;j<6;j++){ph[j]=(ph[j]+inc[j])%4096;c+=tab[ph[j]|0]*(j<3?gi:go)}
+      hp+=.08*(l2-hp);x=((l2-hp)*(.2+.8*en)*.13+c*.05)*g*1.6;
+    }
+    d[i]=(x>1?1:x<-1?-1:x)*32000;
+  }
+  return buf;
+}
+</script>
+<script>{
+const $=i=>document.getElementById(i),au=$('au'),go=$('go'),night=$('night');
+const get=k=>{try{return localStorage.getItem('mare-'+k)}catch(e){return null}},set=(k,x)=>{try{localStorage.setItem('mare-'+k,x);return true}catch(e){return false}};
+const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+let url,worker,job=0,raf,timer;
+function ready(buf,id){if(id!==job)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));au.src=url;au.load();go.disabled=false;go.textContent='Começar'}
+function prepare(){
+  const id=++job,min=+val(val('mode')==='wave'?'wmin':'min'),mode=val('mode');go.disabled=true;go.textContent='Preparando o som';
+  if(worker)worker.terminate();
+  const local=()=>setTimeout(()=>{if(id===job)ready(render(min,mode),id)},50);
+  try{
+    const w=URL.createObjectURL(new Blob([phase+';'+breath+';'+music+';'+render+';onmessage=e=>{const b=render(...e.data);postMessage(b,[b])}'],{type:'text/javascript'}));
+    worker=new Worker(w);worker.onmessage=e=>ready(e.data,id);worker.onerror=local;worker.postMessage([min,mode]);
+  }catch(e){local()}
+}
+const how={music:'Não acompanhe nem conte nada. Só escute e deixe a atenção ir embora.',wave:'Quando o som sobe, puxe o ar pelo nariz. Quando desce, solte devagar, pela boca quase fechada ou pelo nariz. Respire de leve, sem encher o pulmão ao máximo.'};
+const guide=()=>{$('how').innerHTML=['Toque em começar. O som entra aos poucos, em uns 6 segundos.','Ajuste o volume nos botões laterais do celular, com o som tocando. Deixe baixo, só o suficiente para ouvir.','Bloqueie o celular. O som continua e some sozinho no final.',how[val('mode')],...(val('mode')==='wave'?['Pode parecer estranho nas primeiras noites. Se perder o ritmo ou o sono vier, largue. Se der tontura ou falta de ar, volte a respirar normalmente.']:[])].map(x=>`<li>${x}</li>`).join('');const w=val('mode')==='wave';$('f-min').hidden=w;$('f-wmin').hidden=!w;$('t-music').hidden=w;$('t-wave').hidden=!w};
+for(const n of['mode','min','wmin']){const s=get(n),el=s&&document.querySelector(`input[name=${n}][value="${CSS.escape(s)}"]`);if(el)el.checked=true;
+  document.querySelectorAll(`input[name=${n}]`).forEach(e=>e.onchange=()=>{set(n,e.value);guide();prepare()})}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(){
+  const t=au.currentTime,e=breath(t);
+  if(val('mode')==='wave'){const up=breath(t+.05)>=e;$('orb').style.transform=still?'scale(.75)':`scale(${.5+.5*e})`;const m=up?'Puxe o ar':'Solte devagar';if($('tip').textContent!==m)$('tip').textContent=m}
+  else{$('orb').style.transform='scale(.6)';if($('tip').textContent!=='Só escute')$('tip').textContent='Só escute'}
+  raf=requestAnimationFrame(draw);
+}
+function dim(){clearTimeout(timer);night.classList.remove('dark');timer=setTimeout(()=>night.classList.add('dark'),45000)}
+function close(){au.pause();try{au.currentTime=0}catch(e){}cancelAnimationFrame(raf);clearTimeout(timer);night.hidden=true;$('home').hidden=false;go.focus()}
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+go.onclick=()=>{au.currentTime=0;au.play().then(()=>{
+  $('home').hidden=true;night.hidden=false;dim();cancelAnimationFrame(raf);draw();
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:'Maré do sono',artist:{music:'Música lenta',wave:'Respiração guiada'}[val('mode')],artwork:[{src:new URL('icon-512.png',location.href).href,sizes:'512x512',type:'image/png'}]})}catch(e){}
+}).catch(()=>{go.textContent='Não tocou. Toque de novo'})};
+$('stop').onclick=e=>{e.stopPropagation();close()};
+night.onclick=dim;
+au.onended=()=>{cancelAnimationFrame(raf);clearTimeout(timer);$('tip').textContent='';$('stop').textContent='Voltar';night.classList.add('dark')};
+au.onplay=()=>{$('stop').textContent='Parar'};
+const td=$('todo');td.value=get('todo')||'';
+td.oninput=()=>{$('saved').textContent=set('todo',td.value)?'Salvo neste aparelho':'Não foi possível salvar aqui'};
+let old=null;$('clear').onclick=()=>{if(old!==null){td.value=old;old=null;$('clear').textContent='Limpar'}else if(td.value){old=td.value;td.value='';$('clear').textContent='Desfazer'}set('todo',td.value)};
+td.addEventListener('input',()=>{old=null;$('clear').textContent='Limpar'});
+guide();prepare();
+}</script></body></html>
